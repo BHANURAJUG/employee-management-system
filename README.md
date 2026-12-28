@@ -1,19 +1,28 @@
-# Workforce (core version)
-    pip install -r requirements.txt
-    python get_vendor.py
-    uvicorn app:app --reload      # open http://localhost:8000
-    pytest
-First run needs environment variables:
-    export SECRET_KEY=$(openssl rand -hex 32)
-    export ADMIN_EMAIL=you@company.com ADMIN_PASSWORD='a long unique passphrase'
-For sample data on your own machine only, set DEMO_PASSWORD instead of the ADMIN variables (users asha, ravi, meera, john @demo.com).
-Delete any ems.db from the earlier version first.
+# Employee Management System
 
-PostgreSQL: DATABASE_URL=postgresql+psycopg://user:pass@host:5432/ems
-Deploy behind HTTPS with one worker (login limits are held in memory). Behind a proxy, configure uvicorn --forwarded-allow-ips.
-Still needed for real data: MFA, database migrations, encrypted backups, dependency scanning, an independent security review.
+A web app for attendance, leave, tasks and basic payroll, with role-based access.
 
-Schema: see the model classes at the top of app.py. React is served from static/vendor.
+![Dashboard](dashboard.png)
 
-Not built yet: documents, promotion/transfer history, holidays, late/early rules, projects, task approval,
-allowances/bonuses, PDF payslips, Excel/PDF export, notifications, targets, trends, turnover, forecasting, AI summaries.
+## Features
+- Roles: Admin, HR, Manager, Employee
+- Check-in/out, leave approval, task tracking
+- Payroll with overtime, CSV export, dashboard
+- Password hashing, login rate limiting, audit log
+
+## Tech Stack
+Python, FastAPI, SQLAlchemy, SQLite/PostgreSQL, React
+
+## Run Locally (Windows PowerShell)
+
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python get_vendor.py
+$env:SECRET_KEY = .venv\Scripts\python -c "import secrets; print(secrets.token_hex(32))"
+$env:DEMO_PASSWORD = "choose-12-plus-characters"
+.venv\Scripts\python -m uvicorn app:app
+
+Open http://localhost:8000 and sign in as asha@demo.com with your demo password.
+
+## Planned
+PDF/Excel reports, notifications, two-factor login, forecasting
