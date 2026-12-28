@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workforce</title>
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#14272b;--line:#d5dfde;--accent:#0f6e6a;color-scheme:light}
+.dark{--bg:#0f1b1e;--card:#172629;--ink:#e3edec;--line:#2b4044;--accent:#4fc2b8;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui;background:var(--bg);color:var(--ink)}
+.app{display:flex;min-height:100vh}nav{width:180px;padding:16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+main{flex:1;padding:20px;min-width:0}button,input,select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}button.on{background:var(--accent);color:var(--bg)}form,.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.scroll{overflow-x:auto;background:var(--card)}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
+.kpi{background:var(--card);padding:14px 20px;border-left:4px solid var(--accent)}.kpi b{display:block;font-size:26px}
+.bar{height:10px;background:var(--accent);margin:3px 0 10px}
+@media(max-width:700px){.app{display:block}nav{width:auto;flex-direction:row;flex-wrap:wrap}}
+</style><div id="root"></div>
+<script src="vendor/react.production.min.js"></script><script src="vendor/react-dom.production.min.js"></script><script src="vendor/htm.umd.js"></script><script src="app.js"></script>
